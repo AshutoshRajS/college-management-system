@@ -23,7 +23,7 @@ A lightweight, responsive full-stack web application for managing students, depa
 ## Development Roadmap
 
 - [x] Phase 0: Project initialization
-- [ ] Phase 1: Database design
+- [x] Phase 1: Database design
 - [ ] Phase 2: Database connectivity
 - [ ] Phase 3: Flask backend
 - [ ] Phase 4: Frontend development
