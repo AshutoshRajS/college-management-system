@@ -1,6 +1,7 @@
 from app.routes.health_routes import health_bp
 from app.routes.student_routes import student_bp
 from app.routes.department_routes import department_bp
+from app.routes.docs_routes import docs_bp
 
 
 def register_blueprints(app):
@@ -20,3 +21,5 @@ def register_blueprints(app):
         department_bp,
         url_prefix="/api/v1"
     )
+
+    app.register_blueprint(docs_bp)
