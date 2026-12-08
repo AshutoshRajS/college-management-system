@@ -6,7 +6,8 @@ import pytest
 from app import create_app
 from app.repositories.course_repository import CourseRepository
 from app.repositories.department_repository import DepartmentRepository
-
+from app.database import get_cursor
+from app.repositories.student_repository import StudentRepository
 
 @pytest.fixture
 def client():
@@ -356,3 +357,111 @@ def test_method_not_allowed(client):
 
     assert response.status_code == 405
     assert "Allow" in response.headers
+
+
+
+
+def test_delete_enrolled_course_conflict(
+    client,
+    created_course,
+    department_id
+):
+    course_id = created_course["id"]
+    student_id = None
+    semester_id = None
+    enrollment_id = None
+
+    unique_code = uuid4().hex[:10]
+
+    try:
+        # Create a temporary student
+        student_id = StudentRepository.create(
+            name="Test Enrollment Student",
+            city="Patna",
+            email=f"{unique_code}@example.com",
+            age=22,
+            department_id=department_id
+        )
+
+        # Create a temporary semester
+        with get_cursor() as cursor:
+            cursor.execute(
+                """
+                INSERT INTO semesters (
+                    name,
+                    start_date,
+                    end_date
+                )
+                VALUES (%s, %s, %s)
+                """,
+                (
+                    f"Test-{unique_code}",
+                    "2026-01-01",
+                    "2026-06-30"
+                )
+            )
+
+            semester_id = cursor.lastrowid
+
+        # Enroll the student in the course
+        with get_cursor() as cursor:
+            cursor.execute(
+                """
+                INSERT INTO enrollments (
+                    student_id,
+                    course_id,
+                    semester_id
+                )
+                VALUES (%s, %s, %s)
+                """,
+                (student_id, course_id, semester_id)
+            )
+
+            enrollment_id = cursor.lastrowid
+
+        # Attempt to delete the enrolled course
+        response = client.delete(
+            f"/api/v1/courses/{course_id}"
+        )
+
+        assert response.status_code == 409
+
+        body = response.get_json()
+
+        assert body["status"] == "error"
+        assert body["error"]["code"] == "CONFLICT"
+
+        # Verify that the course still exists
+        assert CourseRepository.exists(course_id)
+
+        # Verify that the enrollment still exists
+        with get_cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT id
+                FROM enrollments
+                WHERE id = %s
+                """,
+                (enrollment_id,)
+            )
+
+            assert cursor.fetchone() is not None
+
+    finally:
+        # Remove dependent records first
+        if enrollment_id is not None:
+            with get_cursor() as cursor:
+                cursor.execute(
+                    "DELETE FROM enrollments WHERE id = %s",
+                    (enrollment_id,)
+                )
+
+        if student_id is not None:
+            StudentRepository.delete(student_id)
+
+        if semester_id is not None:
+            with get_cursor() as cursor:
+                cursor.execute(
+                    "DELETE FROM semesters WHERE id = %s",
+                    (semester_id,)
+                )
