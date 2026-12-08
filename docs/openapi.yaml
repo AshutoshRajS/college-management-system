@@ -12,6 +12,8 @@ tags:
   - name: Health
   - name: Students
   - name: Departments
+  - name: Courses
+    description: Course management and department-based filtering
 
 paths:
 
@@ -199,6 +201,107 @@ paths:
         '409':
           description: Department referenced by courses
 
+  /courses:
+    get:
+      tags:
+        - Courses
+      summary: Retrieve all courses
+      description: Retrieve courses with optional department filtering.
+      parameters:
+        - name: department_id
+          in: query
+          required: false
+          description: Filter courses by an existing department.
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: Courses retrieved successfully
+        '400':
+          description: Invalid or nonexistent department
+        '500':
+          description: Database or internal server error
+
+    post:
+      tags:
+        - Courses
+      summary: Create a course
+      requestBody:
+        $ref: '#/components/requestBodies/CourseBody'
+      responses:
+        '201':
+          description: Course created successfully
+          headers:
+            Location:
+              description: URL of the newly created course
+              schema:
+                type: string
+        '400':
+          description: Invalid course information
+        '409':
+          description: Database constraint conflict
+        '415':
+          description: Unsupported media type
+        '500':
+          description: Database or internal server error
+
+  /courses/{course_id}:
+    parameters:
+      - name: course_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+
+    get:
+      tags:
+        - Courses
+      summary: Retrieve a course by ID
+      responses:
+        '200':
+          description: Course retrieved successfully
+        '404':
+          description: Course not found
+        '500':
+          description: Database or internal server error
+
+    put:
+      tags:
+        - Courses
+      summary: Update an existing course
+      requestBody:
+        $ref: '#/components/requestBodies/CourseBody'
+      responses:
+        '200':
+          description: Course updated successfully
+        '400':
+          description: Invalid course information
+        '404':
+          description: Course not found
+        '409':
+          description: Database constraint conflict
+        '415':
+          description: Unsupported media type
+        '500':
+          description: Database or internal server error
+
+    delete:
+      tags:
+        - Courses
+      summary: Delete a course
+      description: Courses referenced by enrollments cannot be deleted.
+      responses:
+        '200':
+          description: Course deleted successfully
+        '404':
+          description: Course not found
+        '409':
+          description: Course is referenced by existing enrollments
+        '500':
+          description: Database or internal server error
+
 components:
 
   parameters:
@@ -234,6 +337,13 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/DepartmentInput'
+
+    CourseBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/CourseInput'
 
   schemas:
 
@@ -282,3 +392,34 @@ components:
           maxLength: 10
           pattern: '^[A-Za-z0-9_-]+$'
           example: CSE
+
+    CourseInput:
+      type: object
+      required:
+        - name
+        - code
+        - credits
+        - department_id
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: Software Engineering
+        code:
+          type: string
+          minLength: 1
+          maxLength: 15
+          pattern: '^[A-Za-z0-9_-]+$'
+          description: Unique course code, normalized to uppercase.
+          example: CS201
+        credits:
+          type: integer
+          minimum: 1
+          maximum: 6
+          example: 3
+        department_id:
+          type: integer
+          minimum: 1
+          description: ID of an existing department.
+          example: 1
