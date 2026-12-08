@@ -1,5 +1,7 @@
 from flask import Flask
 
+from app.routes import register_blueprints
+
 
 def create_app(test_config=None):
     """Create and configure the Flask application."""
@@ -12,5 +14,7 @@ def create_app(test_config=None):
 
     if test_config is not None:
         app.config.update(test_config)
+
+    register_blueprints(app)
 
     return app
