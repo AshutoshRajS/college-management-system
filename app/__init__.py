@@ -1,6 +1,7 @@
 from flask import Flask
 
 from app.routes import register_blueprints
+from app.error_handlers import register_error_handlers
 
 
 def create_app(test_config=None):
@@ -16,5 +17,7 @@ def create_app(test_config=None):
         app.config.update(test_config)
 
     register_blueprints(app)
+
+    register_error_handlers(app)
 
     return app
