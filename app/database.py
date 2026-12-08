@@ -49,6 +49,14 @@ def get_cursor():
     except pymysql.MySQLError as error:
         connection.rollback()
 
+        # MySQL CHECK constraint violation
+        error_code = error.args[0] if error.args else None
+
+        if error_code == 3819:
+            raise ConflictError(
+                "Database constraint violated."
+            ) from error
+
         raise DatabaseError(
             "Database operation failed."
         ) from error
