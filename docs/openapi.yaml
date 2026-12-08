@@ -14,6 +14,8 @@ tags:
   - name: Departments
   - name: Courses
     description: Course management and department-based filtering
+  - name: Semesters
+    description: Academic semester management and date validation
 
 paths:
 
@@ -302,6 +304,103 @@ paths:
         '500':
           description: Database or internal server error
 
+  /semesters:
+    get:
+      tags: [Semesters]
+      summary: Retrieve all semesters
+      description: >
+        Retrieve all academic semesters ordered by
+        start date descending and ID descending.
+      responses:
+        '200':
+          description: Semesters retrieved successfully
+        '500':
+          description: Database or internal server error
+
+    post:
+      tags: [Semesters]
+      summary: Create a semester
+      description: >
+        Create an academic semester with a unique name
+        and a valid date range.
+      requestBody:
+        $ref: '#/components/requestBodies/SemesterBody'
+      responses:
+        '201':
+          description: Semester created successfully
+          headers:
+            Location:
+              description: URL of the newly created semester
+              schema:
+                type: string
+        '400':
+          description: Invalid semester information
+        '409':
+          description: Duplicate semester name or constraint conflict
+        '415':
+          description: Unsupported media type
+        '500':
+          description: Database or internal server error
+
+  /semesters/{semester_id}:
+    parameters:
+      - name: semester_id
+        in: path
+        required: true
+        description: Unique semester identifier
+        schema:
+          type: integer
+          minimum: 1
+
+    get:
+      tags: [Semesters]
+      summary: Retrieve a semester by ID
+      responses:
+        '200':
+          description: Semester retrieved successfully
+        '404':
+          description: Semester not found
+        '500':
+          description: Database or internal server error
+
+    put:
+      tags: [Semesters]
+      summary: Update an existing semester
+      description: >
+        Replace the name, start date and end date
+        of an existing semester.
+      requestBody:
+        $ref: '#/components/requestBodies/SemesterBody'
+      responses:
+        '200':
+          description: Semester updated successfully
+        '400':
+          description: Invalid semester information
+        '404':
+          description: Semester not found
+        '409':
+          description: Duplicate semester name or constraint conflict
+        '415':
+          description: Unsupported media type
+        '500':
+          description: Database or internal server error
+
+    delete:
+      tags: [Semesters]
+      summary: Delete a semester
+      description: >
+        Delete a semester that is not referenced
+        by any enrollment.
+      responses:
+        '200':
+          description: Semester deleted successfully
+        '404':
+          description: Semester not found
+        '409':
+          description: Semester is referenced by existing enrollments
+        '500':
+          description: Database or internal server error
+
 components:
 
   parameters:
@@ -345,6 +444,12 @@ components:
           schema:
             $ref: '#/components/schemas/CourseInput'
 
+    SemesterBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/SemesterInput'
   schemas:
 
     StudentInput:
@@ -423,3 +528,34 @@ components:
           minimum: 1
           description: ID of an existing department.
           example: 1
+    
+
+    SemesterInput:
+      type: object
+      required:
+        - name
+        - start_date
+        - end_date
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 50
+          description: Unique semester name
+          example: Spring 2027
+
+        start_date:
+          type: string
+          format: date
+          pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
+          description: Semester start date in YYYY-MM-DD format
+          example: '2027-01-01'
+
+        end_date:
+          type: string
+          format: date
+          pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
+          description: >
+            Semester end date in YYYY-MM-DD format.
+            Must be strictly after the start date.
+          example: '2027-06-30'
