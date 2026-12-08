@@ -1,10 +1,15 @@
 from app.routes.health_routes import health_bp
-
+from app.routes.student_routes import student_bp
 
 def register_blueprints(app):
     """Register all application blueprints."""
 
     app.register_blueprint(
         health_bp,
+        url_prefix="/api/v1"
+    )
+
+    app.register_blueprint(
+        student_bp,
         url_prefix="/api/v1"
     )
