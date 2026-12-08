@@ -1,0 +1,284 @@
+openapi: 3.0.3
+
+info:
+  title: College Management System API
+  version: 1.0.0
+  description: REST API for college administration.
+
+servers:
+  - url: /api/v1
+
+tags:
+  - name: Health
+  - name: Students
+  - name: Departments
+
+paths:
+
+  /health:
+    get:
+      tags: [Health]
+      summary: Check application health
+      responses:
+        '200':
+          description: Application is running
+
+  /health/database:
+    get:
+      tags: [Health]
+      summary: Check database connectivity
+      responses:
+        '200':
+          description: Database is available
+        '503':
+          description: Database is unavailable
+
+  /students:
+    get:
+      tags: [Students]
+      summary: Retrieve all students
+      responses:
+        '200':
+          description: Students retrieved successfully
+
+    post:
+      tags: [Students]
+      summary: Create a student
+      requestBody:
+        $ref: '#/components/requestBodies/StudentBody'
+      responses:
+        '201':
+          description: Student created
+          headers:
+            Location:
+              schema:
+                type: string
+        '400':
+          description: Invalid student data
+        '409':
+          description: Duplicate email or constraint conflict
+        '415':
+          description: Unsupported media type
+
+  /students/{student_id}:
+    parameters:
+      - $ref: '#/components/parameters/StudentId'
+
+    get:
+      tags: [Students]
+      summary: Retrieve a student
+      responses:
+        '200':
+          description: Student retrieved
+        '404':
+          description: Student not found
+
+    put:
+      tags: [Students]
+      summary: Update a student
+      requestBody:
+        $ref: '#/components/requestBodies/StudentBody'
+      responses:
+        '200':
+          description: Student updated
+        '400':
+          description: Invalid student data
+        '404':
+          description: Student not found
+        '409':
+          description: Constraint conflict
+        '415':
+          description: Unsupported media type
+
+    delete:
+      tags: [Students]
+      summary: Delete a student
+      responses:
+        '200':
+          description: Student deleted
+        '404':
+          description: Student not found
+        '409':
+          description: Constraint conflict
+
+  /students/{student_id}/verify:
+    parameters:
+      - $ref: '#/components/parameters/StudentId'
+
+    patch:
+      tags: [Students]
+      summary: Verify a student
+      responses:
+        '200':
+          description: Student verified
+        '404':
+          description: Student not found
+
+  /students/search:
+    get:
+      tags: [Students]
+      summary: Search students
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 1
+      responses:
+        '200':
+          description: Search completed
+        '400':
+          description: Invalid search keyword
+
+  /departments:
+    get:
+      tags: [Departments]
+      summary: Retrieve all departments
+      responses:
+        '200':
+          description: Departments retrieved
+
+    post:
+      tags: [Departments]
+      summary: Create a department
+      requestBody:
+        $ref: '#/components/requestBodies/DepartmentBody'
+      responses:
+        '201':
+          description: Department created
+          headers:
+            Location:
+              schema:
+                type: string
+        '400':
+          description: Invalid department data
+        '409':
+          description: Duplicate department
+        '415':
+          description: Unsupported media type
+
+  /departments/{department_id}:
+    parameters:
+      - $ref: '#/components/parameters/DepartmentId'
+
+    get:
+      tags: [Departments]
+      summary: Retrieve a department
+      responses:
+        '200':
+          description: Department retrieved
+        '404':
+          description: Department not found
+
+    put:
+      tags: [Departments]
+      summary: Update a department
+      requestBody:
+        $ref: '#/components/requestBodies/DepartmentBody'
+      responses:
+        '200':
+          description: Department updated
+        '400':
+          description: Invalid department data
+        '404':
+          description: Department not found
+        '409':
+          description: Constraint conflict
+        '415':
+          description: Unsupported media type
+
+    delete:
+      tags: [Departments]
+      summary: Delete a department
+      responses:
+        '200':
+          description: Department deleted
+        '404':
+          description: Department not found
+        '409':
+          description: Department referenced by courses
+
+components:
+
+  parameters:
+
+    StudentId:
+      name: student_id
+      in: path
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+
+    DepartmentId:
+      name: department_id
+      in: path
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+
+  requestBodies:
+
+    StudentBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/StudentInput'
+
+    DepartmentBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/DepartmentInput'
+
+  schemas:
+
+    StudentInput:
+      type: object
+      required:
+        - name
+        - city
+        - email
+        - age
+      properties:
+        name:
+          type: string
+          maxLength: 50
+          example: Aman Kumar
+        city:
+          type: string
+          maxLength: 50
+          example: Patna
+        email:
+          type: string
+          format: email
+          example: aman@example.com
+        age:
+          type: integer
+          minimum: 18
+          example: 22
+        department_id:
+          type: integer
+          nullable: true
+          minimum: 1
+          example: null
+
+    DepartmentInput:
+      type: object
+      required:
+        - name
+        - code
+      properties:
+        name:
+          type: string
+          maxLength: 50
+          example: Computer Science
+        code:
+          type: string
+          maxLength: 10
+          pattern: '^[A-Za-z0-9_-]+$'
+          example: CSE
