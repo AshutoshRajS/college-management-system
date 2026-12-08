@@ -175,6 +175,124 @@ The database enforces this restriction through foreign key constraints using `ON
 
 An attempted deletion that violates this constraint returns HTTP 409 Conflict.
 
+
+
+## Semester Management APIs
+
+The Semester Management module provides REST endpoints for creating, retrieving, updating and deleting academic semesters.
+
+## Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/semesters` | Retrieve all semesters |
+| GET | `/semesters/{semester_id}` | Retrieve a semester by ID |
+| POST | `/semesters` | Create a semester |
+| PUT | `/semesters/{semester_id}` | Update a semester |
+| DELETE | `/semesters/{semester_id}` | Delete a semester |
+### Request Body
+
+The POST and PUT endpoints accept the following JSON request body:
+
+```json
+{
+    "name": "Spring 2027",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30"
+}
+```
+
+### Validation Rules
+
+| Field | Rule |
+|---|---|
+| name | Required, non-empty string |
+| name | Maximum 50 characters after trimming |
+| name | Must be unique |
+| start_date | Required, valid YYYY-MM-DD date |
+| end_date | Required, valid YYYY-MM-DD date |
+| Date range | End date must be strictly after start date |
+
+Leading and trailing whitespace is removed from semester names.
+
+Semester dates must be within the supported date range of 1000-01-01 to 9999-12-31.
+
+Overlapping semesters are permitted.
+
+### Example Successful Response
+
+HTTP Status: `201 Created`
+
+```json
+{
+    "status": "success",
+    "message": "Semester created successfully",
+    "data": {
+        "id": 1,
+        "name": "Spring 2027",
+        "start_date": "2027-01-01",
+        "end_date": "2027-06-30"
+    }
+}
+```
+
+The response may contain additional database fields.
+
+The creation response includes a `Location` header identifying the newly created resource.
+
+```text
+Location: /api/v1/semesters/1
+```
+
+### Date Serialization
+
+Semester start and end dates are returned in ISO 8601 date format (`YYYY-MM-DD`), ensuring consistency between API requests and responses.
+
+### Sorting
+
+The semester listing endpoint returns records ordered by:
+
+1. Start date in descending order.
+2. Semester ID in descending order when start dates are identical.
+
+### Deletion Restrictions
+
+A semester cannot be deleted if it is referenced by an enrollment.
+
+The database enforces this restriction through a foreign key constraint with `ON DELETE RESTRICT`.
+
+Attempting to delete a referenced semester returns HTTP `409 Conflict`.
+
+```json
+{
+    "status": "error",
+    "message": "The operation conflicts with existing data",
+    "error": {
+        "code": "CONFLICT"
+    }
+}
+```
+
+### HTTP Status Codes
+
+| Status | Description |
+|---|---|
+| 200 | Successful retrieval, update or deletion |
+| 201 | Semester created successfully |
+| 400 | Invalid request or semester information |
+| 404 | Semester not found |
+| 405 | HTTP method not allowed |
+| 409 | Duplicate name or database constraint conflict |
+| 415 | Unsupported media type |
+| 500 | Database or internal server error |
+
+### Automated Testing
+
+Semester management is covered by automated database schema tests, repository integration tests, service unit tests, REST API integration tests and OpenAPI contract tests.
+
+The tests verify CRUD operations, input validation, date serialization, transaction rollback, duplicate-name handling, foreign key integrity and documentation consistency.
+
+
 ## Response Format
 
 ### Successful Response
