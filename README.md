@@ -25,7 +25,7 @@ A lightweight, responsive full-stack web application for managing students, depa
 - [x] Phase 0: Project initialization
 - [x] Phase 1: Database design
 - [x] Phase 2: Database connectivity
-- [ ] Phase 3: Flask backend
+- [x] Phase 3: Flask backend
 - [ ] Phase 4: Frontend development
 - [ ] Phase 5: SQLAlchemy ORM
 - [ ] Phase 6: Authentication and security
