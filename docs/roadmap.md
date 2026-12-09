@@ -234,15 +234,15 @@ Implement a modular, reliable and documented REST API backend.
 
 ### Phase 4.3 — Enrollment Management
 
-- [ ] Implement enrollment repository.
-- [ ] Implement enrollment service layer.
-- [ ] Implement enrollment APIs.
-- [ ] Implement student course registration.
-- [ ] Prevent duplicate enrollments.
-- [ ] Validate student, course and semester relationships.
-- [ ] Retrieve student enrollment history.
-- [ ] Retrieve course enrollment lists.
-- [ ] Implement enrollment integration tests.
+- [x] Implement enrollment repository.
+- [x] Implement enrollment service layer.
+- [x] Implement enrollment APIs.
+- [x] Implement student course registration.
+- [x] Prevent duplicate enrollments.
+- [x] Validate student, course and semester relationships.
+- [x] Retrieve student enrollment history.
+- [x] Retrieve course enrollment lists.
+- [x] Implement enrollment integration tests.
 
 ### Phase 4.4 — Attendance Management
 
