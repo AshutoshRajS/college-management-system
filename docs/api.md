@@ -410,6 +410,26 @@ Execute REST API integration tests:
 python -m pytest tests/test_course_api.py -v
 ```
 
+### Semester Management Tests
+
+Execute repository integration tests:
+
+```cmd
+python -m pytest tests/test_semester_repository.py -v
+```
+
+Execute service unit tests:
+
+```cmd
+python -m pytest tests/test_semester_service.py -v
+```
+
+Execute REST API integration tests:
+
+```cmd
+python -m pytest tests/test_semester_api.py -v
+```
+
 ### Verified Testing Baseline
 
 | Test Category | Passing Tests |
