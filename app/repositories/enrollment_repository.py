@@ -221,3 +221,29 @@ class EnrollmentRepository:
             cursor.execute(query)
 
             return cursor.fetchone()["total"]
+
+    @staticmethod
+    def has_academic_records(enrollment_id):
+        """Check whether attendance or results exist for an enrollment."""
+
+        query = """
+            SELECT EXISTS (
+                SELECT 1
+                FROM attendance
+                WHERE enrollment_id = %s
+
+                UNION ALL
+
+                SELECT 1
+                FROM results
+                WHERE enrollment_id = %s
+            ) AS has_records
+        """
+
+        with get_cursor() as cursor:
+            cursor.execute(
+                query,
+                (enrollment_id, enrollment_id)
+            )
+
+            return bool(cursor.fetchone()["has_records"])
