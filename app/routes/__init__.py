@@ -5,6 +5,7 @@ from app.routes.department_routes import department_bp
 from app.routes.course_routes import course_bp
 from app.routes.docs_routes import docs_bp
 from app.routes.semester_routes import semester_bp
+from app.routes.enrollment_routes import enrollment_bp
 
 def register_blueprints(app):
     app.register_blueprint(
@@ -28,8 +29,13 @@ def register_blueprints(app):
     )
 
     app.register_blueprint(
-    semester_bp,
-    url_prefix="/api/v1"
-)
+        semester_bp,
+        url_prefix="/api/v1"
+    )
+
+    app.register_blueprint(
+        enrollment_bp, 
+        url_prefix="/api/v1"
+    )
 
     app.register_blueprint(docs_bp)
