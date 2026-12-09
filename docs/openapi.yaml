@@ -16,6 +16,8 @@ tags:
     description: Course management and department-based filtering
   - name: Semesters
     description: Academic semester management and date validation
+  - name: Enrollments
+    description: Student course enrollment management
 
 paths:
 
@@ -401,6 +403,116 @@ paths:
         '500':
           description: Database or internal server error
 
+  
+  /enrollments:
+    get:
+      tags:
+        - Enrollments
+      summary: Get all enrollments
+      parameters:
+        - name: student_id
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+        - name: course_id
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+        - name: semester_id
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: Enrollments retrieved successfully
+        '400':
+          description: Invalid filter parameters
+        '500':
+          description: Internal server error
+
+    post:
+      tags:
+        - Enrollments
+      summary: Create an enrollment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnrollmentInput'
+      responses:
+        '201':
+          description: Enrollment created successfully
+        '400':
+          description: Invalid enrollment data
+        '404':
+          description: Referenced student, course, or semester not found
+        '409':
+          description: Duplicate enrollment
+        '500':
+          description: Internal server error
+
+  /enrollments/{enrollment_id}:
+    parameters:
+      - name: enrollment_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          minimum: 1
+
+    get:
+      tags:
+        - Enrollments
+      summary: Get an enrollment by ID
+      responses:
+        '200':
+          description: Enrollment retrieved successfully
+        '404':
+          description: Enrollment not found
+
+    put:
+      tags:
+        - Enrollments
+      summary: Update an enrollment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnrollmentInput'
+      responses:
+        '200':
+          description: Enrollment updated successfully
+        '400':
+          description: Invalid enrollment data
+        '404':
+          description: Enrollment or referenced entity not found
+        '409':
+          description: Enrollment conflict
+        '500':
+          description: Internal server error
+
+    delete:
+      tags:
+        - Enrollments
+      summary: Delete an enrollment
+      responses:
+        '200':
+          description: Enrollment deleted successfully
+        '404':
+          description: Enrollment not found
+        '409':
+          description: Enrollment has attendance or result records
+        '500':
+          description: Internal server error
+
 components:
 
   parameters:
@@ -559,3 +671,22 @@ components:
             Semester end date in YYYY-MM-DD format.
             Must be strictly after the start date.
           example: '2027-06-30'
+    
+
+    EnrollmentInput:
+      type: object
+      required:
+        - student_id
+        - course_id
+        - semester_id
+      properties:
+        student_id:
+          type: integer
+          minimum: 1
+        course_id:
+          type: integer
+          minimum: 1
+        semester_id:
+          type: integer
+          minimum: 1
+
