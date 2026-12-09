@@ -512,6 +512,155 @@ paths:
           description: Enrollment has attendance or result records
         '500':
           description: Internal server error
+  
+  /attendance:
+    get:
+      tags:
+        - Attendance
+      summary: List attendance records
+      parameters:
+        - in: query
+          name: enrollment_id
+          schema:
+            type: integer
+        - in: query
+          name: student_id
+          schema:
+            type: integer
+        - in: query
+          name: course_id
+          schema:
+            type: integer
+        - in: query
+          name: semester_id
+          schema:
+            type: integer
+        - in: query
+          name: attendance_date
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: start_date
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end_date
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [present, absent, late, excused]
+      responses:
+        '200':
+          description: Attendance records retrieved successfully
+    post:
+      tags:
+        - Attendance
+      summary: Mark attendance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AttendanceInput'
+      responses:
+        '201':
+          description: Attendance marked successfully
+        '400':
+          description: Invalid request
+        '404':
+          description: Enrollment not found
+        '409':
+          description: Attendance already exists
+
+  /attendance/summary:
+    get:
+      tags:
+        - Attendance
+      summary: Get attendance summary grouped by status
+      parameters:
+        - in: query
+          name: enrollment_id
+          schema:
+            type: integer
+        - in: query
+          name: start_date
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: end_date
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Attendance summary retrieved successfully
+
+  /attendance/{attendance_id}:
+    get:
+      tags:
+        - Attendance
+      summary: Get attendance record by ID
+      parameters:
+        - in: path
+          name: attendance_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Attendance record retrieved successfully
+        '404':
+          description: Attendance record not found
+
+    put:
+      tags:
+        - Attendance
+      summary: Update attendance record
+      parameters:
+        - in: path
+          name: attendance_id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AttendanceInput'
+      responses:
+        '200':
+          description: Attendance record updated successfully
+        '400':
+          description: Invalid request
+        '404':
+          description: Attendance record or enrollment not found
+        '409':
+          description: Attendance already exists
+
+    delete:
+      tags:
+        - Attendance
+      summary: Delete attendance record
+      parameters:
+        - in: path
+          name: attendance_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Attendance record deleted successfully
+        '404':
+          description: Attendance record not found
+
 
 components:
 
