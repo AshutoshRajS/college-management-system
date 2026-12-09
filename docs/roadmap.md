@@ -215,14 +215,14 @@ Implement a modular, reliable and documented REST API backend.
 
 ### Phase 4.1 — Course Management
 
-- [ ] Implement course repository.
-- [ ] Implement course service layer.
-- [ ] Implement course CRUD APIs.
-- [ ] Validate course credits.
-- [ ] Validate unique course codes.
-- [ ] Validate department relationships.
-- [ ] Implement course filtering.
-- [ ] Implement course integration tests.
+- [x] Implement course repository.
+- [x] Implement course service layer.
+- [x] Implement course CRUD APIs.
+- [x] Validate course credits.
+- [x] Validate unique course codes.
+- [x] Validate department relationships.
+- [x] Implement course filtering.
+- [x] Implement course integration tests.
 
 ### Phase 4.2 — Semester Management
 
