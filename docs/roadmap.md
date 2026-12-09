@@ -246,16 +246,16 @@ Implement a modular, reliable and documented REST API backend.
 
 ### Phase 4.4 — Attendance Management
 
-- [ ] Implement attendance repository.
-- [ ] Implement attendance service layer.
-- [ ] Implement attendance APIs.
-- [ ] Record daily attendance.
-- [ ] Update attendance records.
-- [ ] Prevent duplicate attendance entries.
-- [ ] Calculate attendance percentages.
-- [ ] Generate attendance summaries.
-- [ ] Identify students with low attendance.
-- [ ] Implement attendance integration tests.
+- [x] Implement attendance repository.
+- [x] Implement attendance service layer.
+- [x] Implement attendance APIs.
+- [x] Record daily attendance.
+- [x] Update attendance records.
+- [x] Prevent duplicate attendance entries.
+- [x] Calculate attendance percentages.
+- [x] Generate attendance summaries.
+- [x] Identify students with low attendance.
+- [x] Implement attendance integration tests.
 
 ### Phase 4.5 — Result Management
 
