@@ -259,16 +259,16 @@ Implement a modular, reliable and documented REST API backend.
 
 ### Phase 4.5 — Result Management
 
-- [ ] Implement result repository.
-- [ ] Implement result service layer.
-- [ ] Implement result CRUD APIs.
-- [ ] Record examination marks.
-- [ ] Validate examination types.
-- [ ] Validate marks against maximum marks.
-- [ ] Calculate examination percentages.
-- [ ] Implement configurable grading rules.
-- [ ] Generate student performance summaries.
-- [ ] Implement result integration tests.
+- [x] Implement result repository.
+- [x] Implement result service layer.
+- [x] Implement result CRUD APIs.
+- [x] Record examination marks.
+- [x] Validate examination types.
+- [x] Validate marks against maximum marks.
+- [x] Calculate examination percentages.
+- [x] Implement configurable grading rules.
+- [x] Generate student performance summaries.
+- [x] Implement result integration tests.
 
 ### Phase 4.6 — Academic Analytics
 
