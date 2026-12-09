@@ -226,11 +226,11 @@ Implement a modular, reliable and documented REST API backend.
 
 ### Phase 4.2 — Semester Management
 
-- [ ] Implement semester repository.
-- [ ] Implement semester service layer.
-- [ ] Implement semester CRUD APIs.
-- [ ] Validate semester start and end dates.
-- [ ] Implement semester integration tests.
+- [x] Implement semester repository.
+- [x] Implement semester service layer.
+- [x] Implement semester CRUD APIs.
+- [x] Validate semester start and end dates.
+- [x] Implement semester integration tests.
 
 ### Phase 4.3 — Enrollment Management
 
