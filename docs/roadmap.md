@@ -272,12 +272,12 @@ Implement a modular, reliable and documented REST API backend.
 
 ### Phase 4.6 — Academic Analytics
 
-- [ ] Calculate student academic performance.
-- [ ] Calculate course-wise average marks.
-- [ ] Generate department-wise student statistics.
-- [ ] Generate semester-wise performance reports.
-- [ ] Generate attendance statistics.
-- [ ] Implement dashboard summary APIs.
+- [x] Calculate student academic performance.
+- [x] Calculate course-wise average marks.
+- [x] Generate department-wise student statistics.
+- [x] Generate semester-wise performance reports.
+- [x] Generate attendance statistics.
+- [x] Implement dashboard summary APIs.
 
 ### Phase 4.7 — Testing and Documentation
 
