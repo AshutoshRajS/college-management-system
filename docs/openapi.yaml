@@ -23,6 +23,8 @@ tags:
     description: Attendance management and reporting
   - name: Results
     description: Student examination results management
+  - name: Analytics
+    description: College-wide academic performance and attendance analytics
 
 paths:
 
@@ -770,6 +772,147 @@ paths:
           description: Result deleted successfully
         '404':
           description: Result not found
+
+  /analytics/overview:
+    get:
+      tags: [Analytics]
+      summary: Retrieve overall college analytics
+      description: >
+        Retrieve high-level counts for students, courses,
+        departments, semesters, enrollments, attendance,
+        and examination results.
+      responses:
+        '200':
+          description: Analytics overview retrieved successfully
+        '500':
+          description: Database or internal server error
+
+  /analytics/students/{student_id}/performance:
+    parameters:
+      - name: student_id
+        in: path
+        required: true
+        description: Unique student identifier
+        schema:
+          type: integer
+          minimum: 1
+    get:
+      tags: [Analytics]
+      summary: Retrieve student performance analytics
+      description: >
+        Retrieve aggregated examination performance for a student,
+        including total marks, maximum marks, assessment count,
+        and overall percentage.
+      responses:
+        '200':
+          description: Student performance analytics retrieved successfully
+        '400':
+          description: Invalid student ID
+        '404':
+          description: Student not found
+        '500':
+          description: Database or internal server error
+
+  /analytics/courses/{course_id}/performance:
+    parameters:
+      - name: course_id
+        in: path
+        required: true
+        description: Unique course identifier
+        schema:
+          type: integer
+          minimum: 1
+    get:
+      tags: [Analytics]
+      summary: Retrieve course performance analytics
+      description: >
+        Retrieve aggregated examination performance across
+        enrollments in a course.
+      responses:
+        '200':
+          description: Course performance analytics retrieved successfully
+        '400':
+          description: Invalid course ID
+        '404':
+          description: Course not found
+        '500':
+          description: Database or internal server error
+
+  /analytics/semesters/{semester_id}/performance:
+    parameters:
+      - name: semester_id
+        in: path
+        required: true
+        description: Unique semester identifier
+        schema:
+          type: integer
+          minimum: 1
+    get:
+      tags: [Analytics]
+      summary: Retrieve semester performance analytics
+      description: >
+        Retrieve aggregated examination performance across
+        enrollments in an academic semester.
+      responses:
+        '200':
+          description: Semester performance analytics retrieved successfully
+        '400':
+          description: Invalid semester ID
+        '404':
+          description: Semester not found
+        '500':
+          description: Database or internal server error
+
+  /analytics/students/{student_id}/attendance:
+    parameters:
+      - name: student_id
+        in: path
+        required: true
+        description: Unique student identifier
+        schema:
+          type: integer
+          minimum: 1
+    get:
+      tags: [Analytics]
+      summary: Retrieve student attendance analytics
+      description: >
+        Retrieve attendance counts grouped by status and
+        the student's overall attendance percentage.
+      responses:
+        '200':
+          description: Student attendance analytics retrieved successfully
+        '400':
+          description: Invalid student ID
+        '404':
+          description: Student not found
+        '500':
+          description: Database or internal server error
+
+  /analytics/courses/{course_id}/attendance:
+    parameters:
+      - name: course_id
+        in: path
+        required: true
+        description: Unique course identifier
+        schema:
+          type: integer
+          minimum: 1
+    get:
+      tags: [Analytics]
+      summary: Retrieve course attendance analytics
+      description: >
+        Retrieve attendance counts grouped by status and
+        the overall attendance percentage across course enrollments.
+      responses:
+        '200':
+          description: Course attendance analytics retrieved successfully
+        '400':
+          description: Invalid course ID
+        '404':
+          description: Course not found
+        '500':
+          description: Database or internal server error
+
 
 components:
 

@@ -8,6 +8,8 @@ from app.routes.semester_routes import semester_bp
 from app.routes.enrollment_routes import enrollment_bp
 from app.routes.attendance_routes import attendance_bp
 from app.routes.result_routes import result_bp
+from app.routes.analytics_routes import analytics_bp
+
 
 def register_blueprints(app):
     app.register_blueprint(
@@ -36,7 +38,7 @@ def register_blueprints(app):
     )
 
     app.register_blueprint(
-        enrollment_bp, 
+        enrollment_bp,
         url_prefix="/api/v1"
     )
 
@@ -47,6 +49,11 @@ def register_blueprints(app):
 
     app.register_blueprint(
         result_bp,
+        url_prefix="/api/v1"
+    )
+
+    app.register_blueprint(
+        analytics_bp,
         url_prefix="/api/v1"
     )
 
